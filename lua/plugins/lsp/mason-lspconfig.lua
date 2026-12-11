@@ -29,15 +29,6 @@ return {
 	config = function(_, opts)
 		require("mason-lspconfig").setup(opts)
 
-		vim.lsp.config("clangd", {
-			cmd = {
-				"clangd",
-				"--background-index",
-				"--clang-tidy",
-				"--header-insertion=never",
-			},
-		})
-
 		local capabilities = vim.lsp.protocol.make_client_capabilities()
 		local blinkOk, blink = pcall(require, "blink.cmp")
 		if blinkOk then

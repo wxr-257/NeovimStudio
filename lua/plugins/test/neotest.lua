@@ -5,11 +5,17 @@ return {
 		"nvim-neotest/nvim-nio",
 		"antoinemadec/FixCursorHold.nvim",
 		"orjangj/neotest-ctest",
-		"alfaix/neotest-gtest",
 		"nvim-neotest/neotest-python",
 		"rouge8/neotest-rust",
 	},
 	keys = {
+		{
+			"<leader>td",
+			function()
+				require("neotest").run.run({ strategy = "dap" })
+			end,
+			desc = "Run debug nearest",
+		},
 		{
 			"<leader>tr",
 			function()
@@ -39,7 +45,7 @@ return {
 			desc = "Run last test",
 		},
 		{
-			"<leader>ts",
+			"<leader>tS",
 			function()
 				require("neotest").run.stop()
 			end,
@@ -77,10 +83,11 @@ return {
 	config = function()
 		require("neotest").setup({
 			adapters = {
-				require("neotest-ctest").setup({}),
-				require("neotest-gtest").setup({}),
-				require("neotest-python").setup({}),
-				require("neotest-rust").setup({}),
+				require("neotest-ctest").setup({
+					dap_adapter = "codelldb",
+				}),
+				require("neotest-python")({}),
+				require("neotest-rust")({}),
 			},
 		})
 	end,
